@@ -87,10 +87,10 @@ nav a{text-decoration:none;opacity:.85}nav a:hover{opacity:1;color:var(--goldl)}
 </style>
 <section id="envivo">
  <div class="w">
-  <h2>Culto en vivo <span class="dot" id="livebadge" style="display:none">En vivo ahora</span></h2>
+  <h2>Culto en vivo <a class="dot" id="livebadge" style="display:none;text-decoration:none" href="https://www.youtube.com/@iglesiafortaleza660/live">Ver en vivo ahora</a></h2>
   <p id="livetxt">Transmitimos cada miércoles a las 7:30 PM y cada domingo a las 10:00 AM.</p>
   <div class="vid"><iframe id="yt" title="Culto en vivo de Iglesia de Dios Fortaleza" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen loading="lazy"></iframe></div>
-  <a class="btn gold" href="https://www.youtube.com/@iglesiafortaleza660">Ver el canal en YouTube</a>
+  <a class="btn gold" href="https://www.youtube.com/@iglesiafortaleza660/live">Ver transmisión en vivo</a> <a class="btn ghost" href="https://www.youtube.com/@iglesiafortaleza660">Ver el canal</a>
  </div>
 </section>
 
@@ -295,8 +295,8 @@ const M=[["m","Adoración y Alabanza","Katherine Izaguirre"],["g","Misiones y Ev
 document.getElementById('min').innerHTML=M.map(m=>`<div><svg viewBox="0 0 24 24">${I2[m[0]]}</svg><h3>${m[1]}</h3><p>${m[2]?(m[2].includes(' y ')?'Líderes: ':'Líder: ')+m[2]:'Próximamente: un espacio para que las mujeres crezcan juntas en oración y servicio'}</p></div>`).join('');
 const E=[["20","DIC","Cantata de Navidad","Domingo · 10:00 AM · Santuario"],["31","DIC","Culto de fin de año","Miércoles · 9:00 PM · Toda la familia"],["11","ENE","Ayuno congregacional","Domingo · Inicio del año 2027"]];
 document.getElementById('evs').innerHTML=E.map(e=>`<div><div class="dt"><b>${e[0]}</b>${e[1]}</div><div><h3>${e[2]}</h3><p>${e[3]}</p></div></div>`).join('');
-function ytSrc(){const n=new Date(),d=n.getDay(),m=n.getHours()*60+n.getMinutes();const live=(d===3&&m>=1155&&m<=1320)||(d===0&&m>=585&&m<=780);return {live,src:live?'https://www.youtube.com/embed/live_stream?channel=UCNzd3gcXi6U4AMY2gWlhjYQ&autoplay=0':'https://www.youtube.com/embed/videoseries?list=UUNzd3gcXi6U4AMY2gWlhjYQ'}}
-{const y=ytSrc();document.getElementById('yt').src=y.src;if(y.live){document.getElementById('livebadge').style.display='inline-flex';document.getElementById('livetxt').textContent='Estamos transmitiendo el culto ahora mismo.'}else{document.getElementById('livetxt').textContent='Mira nuestros cultos más recientes. Transmitimos en vivo cada miércoles a las 7:30 PM y cada domingo a las 10:00 AM.'}}
+function ytSrc(){const n=new Date(),d=n.getDay(),m=n.getHours()*60+n.getMinutes();const live=(d===3&&m>=1155&&m<=1320)||(d===0&&m>=585&&m<=780);return {live,src:'https://www.youtube.com/embed/videoseries?list=UUNzd3gcXi6U4AMY2gWlhjYQ'}}
+{const y=ytSrc();document.getElementById('yt').src=y.src;if(y.live){document.getElementById('livebadge').style.display='inline-flex';document.getElementById('livetxt').textContent='Es hora del culto: toca "Ver en vivo ahora" para unirte a la transmisión. Abajo están los cultos recientes.'}else{document.getElementById('livetxt').textContent='Mira nuestros cultos recientes. Transmitimos en vivo cada miércoles a las 7:30 PM y cada domingo a las 10:00 AM.'}}
 const nav=document.getElementById('nav'),mb=document.getElementById('mb');
 mb.addEventListener('click',()=>{const o=nav.classList.toggle('open');mb.setAttribute('aria-expanded',o)});
 nav.addEventListener('click',e=>{if(e.target.tagName==='A'){nav.classList.remove('open');mb.setAttribute('aria-expanded','false')}});

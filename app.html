@@ -90,6 +90,7 @@ nav a.on{color:var(--navy)}nav a.on svg{stroke:var(--gold)}
 <section class="view" id="vivo">
  <h1>Culto en vivo</h1>
  <p class="note" id="vtxt"></p>
+ <a class="btn" style="background:#b3261e;color:#fff;margin:0 0 14px" href="https://www.youtube.com/@iglesiafortaleza660/live">● Ver en vivo</a>
  <div style="position:relative;aspect-ratio:16/9;border-radius:14px;overflow:hidden;background:#0b1020"><iframe id="yt" title="Culto en vivo" style="position:absolute;inset:0;width:100%;height:100%;border:0" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div>
  <a class="btn alt" href="https://www.youtube.com/@iglesiafortaleza660">Abrir canal en YouTube</a>
 </section>
@@ -179,9 +180,9 @@ nav a.on{color:var(--navy)}nav a.on svg{stroke:var(--gold)}
 
 <script>
 {
-function ytSrc(){const n=new Date(),d=n.getDay(),m=n.getHours()*60+n.getMinutes();const live=(d===3&&m>=1155&&m<=1320)||(d===0&&m>=585&&m<=780);return {live,src:live?'https://www.youtube.com/embed/live_stream?channel=UCNzd3gcXi6U4AMY2gWlhjYQ&autoplay=0':'https://www.youtube.com/embed/videoseries?list=UUNzd3gcXi6U4AMY2gWlhjYQ'}}
+function ytSrc(){const n=new Date(),d=n.getDay(),m=n.getHours()*60+n.getMinutes();const live=(d===3&&m>=1155&&m<=1320)||(d===0&&m>=585&&m<=780);return {live,src:'https://www.youtube.com/embed/videoseries?list=UUNzd3gcXi6U4AMY2gWlhjYQ'}}
 const V=['inicio','vivo','eventos','oracion','gracias','ofrendas','ministerios','mas'];
-function show(){if(location.hash==='#vivo'){const y=ytSrc();const f=document.getElementById('yt');if(f.dataset.s!==y.src){f.src=y.src;f.dataset.s=y.src}document.getElementById('vtxt').textContent=y.live?'Estamos transmitiendo ahora mismo.':'Cultos recientes. En vivo cada miércoles 7:30 PM y domingo 10:00 AM.'}
+function show(){if(location.hash==='#vivo'){const y=ytSrc();const f=document.getElementById('yt');if(f.dataset.s!==y.src){f.src=y.src;f.dataset.s=y.src}document.getElementById('vtxt').textContent=y.live?'Es hora del culto: toca el botón rojo para verlo en vivo.':'Cultos recientes. En vivo cada miércoles 7:30 PM y domingo 10:00 AM.'}
 const h=location.hash.slice(1);const v=V.includes(h)?h:'inicio';for(const s of document.querySelectorAll('.view'))s.classList.toggle('on',s.id===v);for(const a of document.querySelectorAll('#nav a'))a.classList.toggle('on',a.dataset.v===v);requestAnimationFrame(()=>scrollTo(0,0))}
 addEventListener('hashchange',show);show();
 
