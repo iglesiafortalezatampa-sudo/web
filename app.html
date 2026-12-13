@@ -192,7 +192,14 @@ if(!standalone){ib.style.display='block';
  else it.textContent='Abre el menú del navegador y toca "Instalar app" o "Agregar a pantalla de inicio".'}
 let dp;addEventListener('beforeinstallprompt',e=>{e.preventDefault();dp=e;bt.style.display='flex'});
 bt.addEventListener('click',async()=>{if(!dp)return;dp.prompt();await dp.userChoice;dp=null;bt.style.display='none'});
-if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+const pf=document.getElementById('pf');
+pf.addEventListener('submit',async e=>{e.preventDefault();const b=pf.querySelector('button[type=submit]');b.disabled=true;b.textContent='Enviando…';
+ try{const fd=new FormData(pf);const o={};fd.forEach((v,k)=>{if(!k.startsWith('_')||k==='_subject'||k==='_template'||k==='_captcha')o[k]=v});
+  const r=await fetch('https://formsubmit.co/ajax/iglesiafortalezatampa@gmail.com',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(o)});
+  if(!r.ok)throw 0;pf.reset();location.hash='gracias'}
+ catch(err){b.textContent='No se pudo enviar. Intenta de nuevo';setTimeout(()=>{b.textContent='Enviar petición'},3000)}
+ finally{b.disabled=false;if(b.textContent==='Enviando…')b.textContent='Enviar petición'}});
+if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
 }
 </script>
 </body>
