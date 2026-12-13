@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Información para la web y la app</title>
+<meta name="claude:search" content="Formulario en línea para que una iglesia envíe los datos que faltan para terminar su página web y su aplicación: datos de contacto, pastores, ministerios, eventos, redes, ofrendas, datos legales y preferencias de la app. Diseño en azul marino y dorado con el logo de la iglesia. Es un cuestionario de recopilación de contenido para un cliente.">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600&family=Montserrat:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--navy:#151c2e;--gold:#c2a05a;--bg:light-dark(#f6f3ec,#0e1320);--card:light-dark(#fff,#161d2f);--ink:light-dark(#151c2e,#eef0f5);--mut:light-dark(#5a6070,#aab1c2);--line:light-dark(#e3dccb,#2a3350);--in:light-dark(#fbfaf6,#0f1524)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Montserrat,system-ui,sans-serif;overflow-x:clip}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{background:var(--navy);color:#fff;text-align:center;padding:44px 20px 40px}
+header img{width:92px}
+header small{display:block;letter-spacing:.25em;color:var(--gold);font-weight:600;font-size:12px;margin-top:14px}
+header h1{font-family:Cinzel,Georgia,serif;font-weight:600;font-size:clamp(32px,6vw,46px);margin:2px 0 14px;line-height:1.05}
+header p{max-width:36em;margin:0 auto;color:#cfd5e2}
+</style>
+<header>
+ <img src="data:image/png;base64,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" alt="Logo Iglesia de Dios Fortaleza">
+ <small>IGLESIA DE DIOS</small>
+ <h1>FORTALEZA</h1>
+ <p>Información para terminar la página web y la aplicación. Llene lo que tenga a mano; lo que no sepa puede dejarlo en blanco y lo vemos juntos.</p>
+</header>
+
+<style>
+main{max-width:760px;margin:0 auto;padding:28px 16px 60px}
+fieldset{border:1px solid var(--line);background:var(--card);border-radius:12px;padding:24px;margin:0 0 18px}
+legend{font-family:Cinzel,Georgia,serif;font-weight:600;font-size:20px;padding:0 8px;color:var(--ink)}
+.h{color:var(--mut);font-size:14px;margin:0 0 14px}
+label{display:block;font-weight:600;font-size:14px;margin:14px 0 6px}
+input[type=text],input[type=email],input[type=tel],input[type=url],textarea,select{width:100%;font:16px Montserrat,sans-serif;padding:12px;border:1px solid var(--line);border-radius:8px;background:var(--in);color:var(--ink)}
+textarea{min-height:110px;resize:vertical}
+input:focus,textarea:focus,select:focus,button:focus-visible{outline:2px solid var(--gold);outline-offset:1px}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 16px}
+@media(max-width:560px){.two{grid-template-columns:1fr}}
+.ck{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:4px}
+.ck label{display:flex;align-items:center;gap:8px;font-weight:500;margin:0;min-height:40px}
+.ck input{width:20px;height:20px;accent-color:var(--gold)}
+.tip{font-size:13px;color:var(--mut);margin:6px 0 0}
+</style>
+<main>
+<form id="f" action="https://formsubmit.co/iglesiafortalezatampa@gmail.com" method="POST">
+ <input type="hidden" name="_subject" value="Fortaleza: información para la web y la app">
+ <input type="hidden" name="_template" value="table">
+ <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off">
+
+ <fieldset>
+  <legend>Quién llena el formulario</legend>
+  <div class="two">
+   <div><label for="q_nombre">Nombre</label><input type="text" id="q_nombre" name="Llenado por" required></div>
+   <div><label for="q_tel">Teléfono</label><input type="tel" id="q_tel" name="Teléfono de quien llena" required></div>
+  </div>
+ </fieldset>
+
+ <fieldset>
+  <legend>Datos de la iglesia</legend>
+  <label for="d_legal">Nombre legal completo de la iglesia</label>
+  <input type="text" id="d_legal" name="Nombre legal" value="Iglesia de Dios Fortaleza, Inc.">
+  <label for="d_dir">Dirección completa con código postal</label>
+  <input type="text" id="d_dir" name="Dirección" value="1014 E Yukon St, Tampa, FL 33604">
+  <p class="tip">Corrija si la dirección no es correcta.</p>
+  <div class="two">
+   <div><label for="d_tel">Teléfono de la iglesia</label><input type="tel" id="d_tel" name="Teléfono iglesia" value="(813) 317-3372"></div>
+   <div><label for="d_mail">Correo oficial de la iglesia</label><input type="email" id="d_mail" name="Correo oficial"></div>
+  </div>
+  <label for="d_hor">Horarios de culto</label>
+  <textarea id="d_hor" name="Horarios">Miércoles 7:30 PM
+Domingo 10:00 AM</textarea>
+  <p class="tip">Corrija o agregue si hay otros cultos o reuniones.</p>
+ </fieldset>
+
+ <fieldset>
+  <legend>Pastores</legend>
+  <label for="p_bio">Breve biografía de los pastores Fersan y Yamileth Canelas</label>
+  <textarea id="p_bio" name="Biografía pastores" placeholder="De 5 a 8 líneas: su llamado, años en el ministerio, familia, lo que desean para Fortaleza…"></textarea>
+ </fieldset>
+
+ <fieldset>
+  <legend>Ministerios y eventos</legend>
+  <label for="m_min">Ministerios</label>
+  <textarea id="m_min" name="Ministerios" placeholder="Un ministerio por línea: nombre, líder y una frase. Ej.: Jóvenes – Hno. Carlos – Viernes 7:30 PM"></textarea>
+  <label for="m_ev">Próximos eventos</label>
+  <textarea id="m_ev" name="Eventos" placeholder="Un evento por línea: nombre, fecha, hora y lugar"></textarea>
+ </fieldset>
+
+ <fieldset>
+  <legend>Redes sociales</legend>
+  <div class="two">
+   <div><label for="r_fb">Facebook</label><input type="text" id="r_fb" name="Facebook" placeholder="Enlace o nombre de la página"></div>
+   <div><label for="r_ig">Instagram</label><input type="text" id="r_ig" name="Instagram" placeholder="@usuario"></div>
+   <div><label for="r_yt">YouTube</label><input type="text" id="r_yt" name="YouTube" placeholder="Enlace del canal"></div>
+   <div><label for="r_ot">Otra o transmisión en vivo</label><input type="text" id="r_ot" name="Otra red"></div>
+  </div>
+ </fieldset>
+
+ <fieldset>
+  <legend>Diezmos y ofrendas</legend>
+  <p class="h">¿Cómo desean recibir ofrendas en línea? Marque todas las que apliquen.</p>
+  <div class="ck">
+   <label><input type="checkbox" name="Ofrendas" value="Zelle">Zelle</label>
+   <label><input type="checkbox" name="Ofrendas" value="Tithe.ly">Tithe.ly</label>
+   <label><input type="checkbox" name="Ofrendas" value="PayPal">PayPal</label>
+   <label><input type="checkbox" name="Ofrendas" value="Tarjeta">Tarjeta</label>
+   <label><input type="checkbox" name="Ofrendas" value="No sé">No sé todavía</label>
+  </div>
+  <label for="o_zelle">Correo o teléfono de Zelle (si usan Zelle)</label>
+  <input type="text" id="o_zelle" name="Zelle">
+ </fieldset>
+
+ <fieldset>
+  <legend>Datos legales</legend>
+  <p class="h">Las tiendas de Apple y Google piden verificar que la iglesia es una organización registrada.</p>
+  <label for="l_501">¿La iglesia está registrada como 501(c)(3)?</label>
+  <select id="l_501" name="501(c)(3)"><option value="">Seleccione</option><option>Sí</option><option>Por medio del concilio o la denominación</option><option>No</option><option>No sé</option></select>
+  <div class="two">
+   <div><label for="l_ein">EIN (número de identificación fiscal)</label><input type="text" id="l_ein" name="EIN" value="32-0253674" inputmode="numeric"></div>
+   <div><label for="l_duns">Número D-U-N-S</label><input type="text" id="l_duns" name="D-U-N-S" placeholder="9 dígitos" inputmode="numeric"></div>
+  </div>
+  <div class="ck" style="margin-top:12px">
+   <label><input type="checkbox" name="Permiso D-U-N-S" value="Sí">No tenemos D-U-N-S; autorizamos que lo soliciten a nombre de la iglesia</label>
+  </div>
+ </fieldset>
+
+ <fieldset>
+  <legend>Titular de las cuentas</legend>
+  <p class="h">Persona con autoridad en la iglesia a cuyo nombre quedan las cuentas de Apple y Google (normalmente el pastor principal).</p>
+  <div class="two">
+   <div><label for="t_nom">Nombre completo</label><input type="text" id="t_nom" name="Titular nombre" value="Fersan Canelas"></div>
+   <div><label for="t_car">Cargo</label><input type="text" id="t_car" name="Titular cargo" value="Pastor principal"></div>
+   <div><label for="t_mail">Correo</label><input type="email" id="t_mail" name="Titular correo"></div>
+   <div><label for="t_tel">Teléfono</label><input type="tel" id="t_tel" name="Titular teléfono"></div>
+  </div>
+  <div class="ck" style="margin-top:12px">
+   <label><input type="checkbox" name="Autorización" value="Autorizo">Autorizo que el equipo de diseño cree y administre la web, la app y sus cuentas a nombre de la iglesia hasta su entrega.</label>
+  </div>
+ </fieldset>
+
+ <fieldset>
+  <legend>La aplicación</legend>
+  <label for="a_nom">Nombre que aparecerá debajo del ícono en el celular</label>
+  <input type="text" id="a_nom" name="Nombre de la app" placeholder="Ej.: Fortaleza" maxlength="30">
+  <p class="h" style="margin-top:14px">¿Qué funciones les interesan más?</p>
+  <div class="ck">
+   <label><input type="checkbox" name="Funciones app" value="Avisos">Avisos al celular</label>
+   <label><input type="checkbox" name="Funciones app" value="Oración">Peticiones de oración</label>
+   <label><input type="checkbox" name="Funciones app" value="Calendario">Calendario de eventos</label>
+   <label><input type="checkbox" name="Funciones app" value="Prédicas">Prédicas y transmisión</label>
+   <label><input type="checkbox" name="Funciones app" value="Ofrendas">Ofrendas</label>
+   <label><input type="checkbox" name="Funciones app" value="Biblia">Plan de lectura bíblica</label>
+  </div>
+  <label for="a_resp">¿Quién enviará los avisos y actualizará los eventos?</label>
+  <input type="text" id="a_resp" name="Responsable app" placeholder="Nombre y teléfono">
+ </fieldset>
+
+ <fieldset>
+  <legend>Logo y fotos</legend>
+  <p class="h">Necesitamos el logo original (PNG o SVG) y fotos del frente de la iglesia, del santuario y de los cultos, tomadas de día y en horizontal.</p>
+  <label for="f_link">Enlace a una carpeta con las fotos (Google Drive, Dropbox, iCloud)</label>
+  <input type="url" id="f_link" name="Enlace fotos" placeholder="https://">
+  <p class="tip">Si es más fácil, envíelas por WhatsApp como documento, no como foto, para que no pierdan calidad.</p>
+ </fieldset>
+
+ <fieldset>
+  <legend>Comentarios</legend>
+  <label for="c_com">¿Algo más que quieran que tengan la web o la app?</label>
+  <textarea id="c_com" name="Comentarios"></textarea>
+ </fieldset>
+
+ <style>
+ .send{display:grid;gap:10px;text-align:center}
+ .send button{min-height:52px;border:0;border-radius:8px;background:var(--gold);color:#151c2e;font:600 17px Montserrat,sans-serif;cursor:pointer}
+ .send p{margin:0;font-size:13px;color:var(--mut)}
+ #msg{display:none;background:var(--card);border:1px solid var(--gold);border-radius:10px;padding:18px;font-weight:500}
+ </style>
+ <div class="send">
+  <button type="submit">Enviar información</button>
+  <p>Sus respuestas se guardan en este dispositivo mientras llena el formulario.</p>
+  <div id="msg"></div>
+ </div>
+</form>
+</main>
+
+<script>
+{
+const f=document.getElementById('f'),K='fortaleza-form';
+const live=!f.action.includes('CORREO_');
+try{const d=JSON.parse(localStorage.getItem(K)||'{}');for(const el of f.elements){if(!el.name||el.type==='hidden')continue;const k=el.name+'|'+(el.value&&el.type==='checkbox'?el.value:'');if(!(k in d))continue;if(el.type==='checkbox')el.checked=d[k];else el.value=d[k]}}catch(e){}
+f.addEventListener('input',()=>{try{const d={};for(const el of f.elements){if(!el.name||el.type==='hidden')continue;const k=el.name+'|'+(el.value&&el.type==='checkbox'?el.value:'');d[k]=el.type==='checkbox'?el.checked:el.value}localStorage.setItem(K,JSON.stringify(d))}catch(e){}});
+f.addEventListener('submit',e=>{
+ const m=document.getElementById('msg');
+ if(!live){e.preventDefault();m.textContent='Vista previa: el formulario se activará cuando se publique.';m.style.display='block';return}
+ try{localStorage.removeItem(K)}catch(e){}
+});
+}
+</script>
+</body>
+</html>
