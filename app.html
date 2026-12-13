@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Fortaleza</title>
+<meta name="theme-color" content="#151c2e">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Fortaleza">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600&family=Montserrat:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#151c2e;--navy2:#1d2640;--gold:#c2a05a;--bg:#f6f3ec;--card:#fff;--ink:#151c2e;--mut:#5a6070;--line:#e6dfcf}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 Montserrat,system-ui,sans-serif;overscroll-behavior:none}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+header{position:sticky;top:0;z-index:3;background:var(--navy);color:#fff;padding:calc(env(safe-area-inset-top) + 12px) 18px 12px;display:flex;align-items:center;gap:10px}
+header img{height:34px}
+header b{font-family:Cinzel,serif;font-size:19px;letter-spacing:.04em}
+header small{display:block;font-size:9px;letter-spacing:.2em;color:var(--gold);font-weight:600}
+main{padding:16px 16px calc(96px + env(safe-area-inset-bottom));max-width:620px;margin:0 auto}
+.view{display:none}.view.on{display:block}
+h1{font-family:Cinzel,Georgia,serif;font-weight:600;font-size:26px;margin:4px 0 14px;line-height:1.1}
+h2{font-size:15px;font-weight:600;color:var(--mut);margin:22px 0 10px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;margin-bottom:12px}
+.hero{background:var(--navy);color:#fff;border:0}
+.hero .k{color:var(--gold);font-weight:600;font-size:13px}
+.hero .t{font-family:Cinzel,serif;font-size:28px;margin:4px 0}
+.hero p{margin:0;color:#cfd5e2}
+.cd{display:flex;gap:8px;margin-top:14px}
+.cd div{flex:1;background:var(--navy2);border-radius:10px;padding:8px 0;text-align:center}
+.cd b{display:block;font-size:22px;color:var(--gold)}
+.cd span{font-size:11px;color:#aab1c2}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.tile{display:flex;flex-direction:column;gap:8px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;font-weight:600;color:var(--ink);text-decoration:none;font-size:15px;cursor:pointer;text-align:left;font-family:inherit}
+.tile svg{width:26px;height:26px;stroke:var(--gold);fill:none;stroke-width:1.7}
+.row{display:flex;gap:14px;align-items:center}
+.date{flex:none;width:56px;text-align:center;font-family:Cinzel,serif;color:var(--gold);line-height:1}
+.date b{display:block;font-size:26px}
+.row h3{margin:0;font-size:16px}.row p{margin:2px 0 0;color:var(--mut);font-size:14px}
+.min{display:flex;justify-content:space-between;gap:10px;padding:12px 0;border-bottom:1px solid var(--line)}
+.min:last-child{border:0}.min b{font-weight:600}.min span{color:var(--mut);font-size:14px;text-align:right}
+label{display:block;font-weight:600;font-size:14px;margin:12px 0 6px}
+input,textarea{width:100%;font:16px Montserrat,sans-serif;padding:12px;border:1px solid var(--line);border-radius:10px;background:#fbfaf6;color:var(--ink)}
+textarea{min-height:120px;resize:vertical}
+input:focus,textarea:focus,button:focus-visible,a:focus-visible{outline:2px solid var(--gold);outline-offset:1px}
+.btn{display:flex;align-items:center;justify-content:center;width:100%;min-height:50px;border:0;border-radius:12px;background:var(--gold);color:var(--navy);font:600 16px Montserrat,sans-serif;text-decoration:none;margin-top:14px;cursor:pointer}
+.btn.alt{background:transparent;border:1.5px solid var(--gold);color:var(--ink)}
+.ck{display:flex;align-items:center;gap:10px;font-weight:500;margin-top:12px}
+.ck input{width:22px;height:22px;accent-color:var(--gold)}
+.note{font-size:13px;color:var(--mut)}
+blockquote{margin:0;font-style:italic;font-weight:500}
+blockquote cite{display:block;font-style:normal;color:var(--gold);font-size:13px;margin-top:6px}
+nav{position:fixed;left:0;right:0;bottom:0;z-index:4;background:#fff;border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(5,1fr);padding-bottom:env(safe-area-inset-bottom)}
+nav a{display:flex;flex-direction:column;align-items:center;gap:3px;padding:9px 0 8px;font-size:11px;font-weight:600;color:var(--mut);text-decoration:none}
+nav svg{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:1.8}
+nav a.on{color:var(--navy)}nav a.on svg{stroke:var(--gold)}
+#inst{display:none}
+</style>
+</head>
+<body>
+<header><img src="icon-192.png" alt="Logo Fortaleza"><div><small>IGLESIA DE DIOS</small><b>FORTALEZA</b></div></header>
+
+<main>
+<section class="view" id="inicio">
+ <div class="card hero">
+  <div class="k" id="nk">Próximo culto</div>
+  <div class="t" id="nt">Domingo · 10:00 AM</div>
+  <p id="nd">Culto de adoración y Palabra</p>
+  <div class="cd"><div><b id="cd-d">0</b><span>días</span></div><div><b id="cd-h">0</b><span>horas</span></div><div><b id="cd-m">0</b><span>min</span></div></div>
+ </div>
+ <div class="grid">
+  <a class="tile" href="#oracion"><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.5A4 4 0 0 1 19 10c0 5.5-7 10-7 10z"/></svg>Pedir oración</a>
+  <a class="tile" href="#eventos"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Eventos</a>
+  <a class="tile" href="#ofrendas"><svg viewBox="0 0 24 24"><path d="M12 3v18M17 7H9.5a3 3 0 0 0 0 6h5a3 3 0 0 1 0 6H6"/></svg>Ofrendar</a>
+  <a class="tile" href="#mas"><svg viewBox="0 0 24 24"><path d="M12 21s-7-6-7-11a7 7 0 0 1 14 0c0 5-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>Cómo llegar</a>
+ </div>
+ <h2>Palabra para hoy</h2>
+ <div class="card"><blockquote id="ver"></blockquote></div>
+ <div class="card" id="inst">
+  <b>Instala la app en tu celular</b>
+  <p class="note" id="insttxt" style="margin:6px 0 0"></p>
+  <button class="btn" id="instbtn" style="display:none">Instalar</button>
+ </div>
+</section>
+
+<section class="view" id="eventos">
+ <h1>Eventos</h1>
+ <div id="evl"></div>
+ <h2>Cultos semanales</h2>
+ <div class="card">
+  <div class="row"><div class="date"><b>MIÉ</b></div><div><h3>Culto de oración y enseñanza</h3><p>7:30 PM</p></div></div>
+ </div>
+ <div class="card">
+  <div class="row"><div class="date"><b>DOM</b></div><div><h3>Culto de adoración y Palabra</h3><p>10:00 AM</p></div></div>
+ </div>
+</section>
+
+<section class="view" id="oracion">
+ <h1>Pedir oración</h1>
+ <p class="note">El equipo de intercesión orará por tu petición. Solo la leen los pastores y los intercesores.</p>
+ <form class="card" id="pf" action="https://formsubmit.co/iglesiafortalezatampa@gmail.com" method="POST">
+  <input type="hidden" name="_subject" value="Fortaleza app: nueva petición de oración">
+  <input type="hidden" name="_template" value="table">
+  <input type="hidden" name="_captcha" value="false">
+  <input type="hidden" name="_next" value="https://iglesiafortalezatampa.org/app.html#gracias">
+  <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off">
+  <label for="pn">Tu nombre</label><input id="pn" name="Nombre" required>
+  <label for="pt">Teléfono (opcional)</label><input id="pt" name="Teléfono" type="tel">
+  <label for="pp">Tu petición</label><textarea id="pp" name="Petición" required></textarea>
+  <label class="ck"><input type="checkbox" name="Desea llamada" value="Sí">Quiero que me llamen</label>
+  <button class="btn" type="submit">Enviar petición</button>
+ </form>
+</section>
+
+<section class="view" id="gracias">
+ <div class="card hero" style="text-align:center;padding:30px 18px">
+  <div class="t">¡Gracias!</div>
+  <p>Recibimos tu petición. Estaremos orando por ti.</p>
+ </div>
+ <a class="btn alt" href="#inicio">Volver al inicio</a>
+</section>
+
+<section class="view" id="ofrendas">
+ <h1>Diezmos y ofrendas</h1>
+ <div class="card"><blockquote>Cada uno dé como propuso en su corazón… porque Dios ama al dador alegre.<cite>2 Corintios 9:7</cite></blockquote></div>
+ <div class="card">
+  <p style="margin:0">Pronto podrás dar en línea desde aquí. Mientras tanto, puedes entregar tu ofrenda en los cultos.</p>
+ </div>
+</section>
+
+<section class="view" id="ministerios">
+ <h1>Ministerios</h1>
+ <div class="card" id="mil"></div>
+ <h2>Pastores</h2>
+ <div class="card"><b>Fersan y Yamileth Canelas</b><p class="note" style="margin:4px 0 0">Pastores de Iglesia de Dios Fortaleza</p></div>
+</section>
+
+<section class="view" id="mas">
+ <h1>Visítanos</h1>
+ <div class="card">
+  <b>Dirección</b><p style="margin:4px 0 0">1014 E Yukon St, Tampa, FL 33604</p>
+  <a class="btn" href="https://maps.google.com/?q=1014+E+Yukon+St,+Tampa,+FL+33604">Cómo llegar</a>
+ </div>
+ <div class="card">
+  <b>Teléfono</b><p style="margin:4px 0 0">(813) 317-3372</p>
+  <a class="btn alt" href="tel:+18133173372">Llamar</a>
+ </div>
+ <div class="card">
+  <b>Página web</b><p style="margin:4px 0 0">iglesiafortalezatampa.org</p>
+  <a class="btn alt" href="https://iglesiafortalezatampa.org/">Abrir página web</a>
+ </div>
+</section>
+</main>
+
+<nav id="nav">
+ <a href="#inicio" data-v="inicio"><svg viewBox="0 0 24 24"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg>Inicio</a>
+ <a href="#eventos" data-v="eventos"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Eventos</a>
+ <a href="#oracion" data-v="oracion"><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.5A4 4 0 0 1 19 10c0 5.5-7 10-7 10z"/></svg>Oración</a>
+ <a href="#ministerios" data-v="ministerios"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.5"/><path d="M3 20c0-4 3-6 6-6s6 2 6 6M15 14c3 0 6 1.5 6 5"/></svg>Ministerios</a>
+ <a href="#mas" data-v="mas"><svg viewBox="0 0 24 24"><path d="M12 21s-7-6-7-11a7 7 0 0 1 14 0c0 5-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>Visítanos</a>
+</nav>
+
+<script>
+{
+const V=['inicio','eventos','oracion','gracias','ofrendas','ministerios','mas'];
+function show(){const h=location.hash.slice(1);const v=V.includes(h)?h:'inicio';for(const s of document.querySelectorAll('.view'))s.classList.toggle('on',s.id===v);for(const a of document.querySelectorAll('#nav a'))a.classList.toggle('on',a.dataset.v===v);requestAnimationFrame(()=>scrollTo(0,0))}
+addEventListener('hashchange',show);show();
+
+const S=[{d:3,h:19,m:30,t:'Miércoles · 7:30 PM',x:'Culto de oración y enseñanza'},{d:0,h:10,m:0,t:'Domingo · 10:00 AM',x:'Culto de adoración y Palabra'}];
+function next(){const n=new Date();let best=null;for(const s of S){const c=new Date(n);c.setHours(s.h,s.m,0,0);let add=(s.d-n.getDay()+7)%7;if(add===0&&c<=n)add=7;c.setDate(c.getDate()+add);if(!best||c<best.c)best={c,s}}return best}
+function tick(){const b=next(),ms=b.c-new Date();document.getElementById('nt').textContent=b.s.t;document.getElementById('nd').textContent=b.s.x;const m=Math.floor(ms/6e4);document.getElementById('cd-d').textContent=Math.floor(m/1440);document.getElementById('cd-h').textContent=Math.floor(m%1440/60);document.getElementById('cd-m').textContent=m%60}
+tick();setInterval(tick,30000);
+
+const VR=[["Jehová, roca mía y castillo mío, y mi libertador; Dios mío, fortaleza mía, en él confiaré.","Salmo 18:2"],["Dios es nuestro amparo y fortaleza, nuestro pronto auxilio en las tribulaciones.","Salmo 46:1"],["Torre fuerte es el nombre de Jehová; a él correrá el justo, y será levantado.","Proverbios 18:10"],["Todo lo puedo en Cristo que me fortalece.","Filipenses 4:13"],["Esforzaos todos vosotros los que esperáis en Jehová, y tome aliento vuestro corazón.","Salmo 31:24"],["El gozo de Jehová es vuestra fuerza.","Nehemías 8:10"],["Los que esperan a Jehová tendrán nuevas fuerzas; levantarán alas como las águilas.","Isaías 40:31"]];
+const d=Math.floor((Date.now()-new Date().getTimezoneOffset()*6e4)/864e5),v=VR[d%VR.length];
+const bq=document.getElementById('ver');bq.textContent=v[0];const ct=document.createElement('cite');ct.textContent=v[1]+' (RVR 1960)';bq.appendChild(ct);
+
+const E=[["20","DIC","Cantata de Navidad","Domingo · 10:00 AM"],["31","DIC","Culto de fin de año","Miércoles · 9:00 PM"]];
+document.getElementById('evl').innerHTML=E.map(e=>`<div class="card"><div class="row"><div class="date"><b>${e[0]}</b>${e[1]}</div><div><h3>${e[2]}</h3><p>${e[3]}</p></div></div></div>`).join('');
+
+const M=[["Adoración y Alabanza","Katherine Izaguirre"],["Misiones y Evangelismo","Carolina Flores y Heidy Fuentes"],["Damas","Pastora Yamileth Canelas"],["Caballeros","Juan Torres"],["Jóvenes","Joanna Canelas"],["Niños","Katherine Izaguirre"],["Intercesión","Elsa Domínguez"],["Ujieres","Alicia Antúnez"],["Educación","Reyna Triminio"],["Controles","Sara Sinclair"]];
+document.getElementById('mil').innerHTML=M.map(m=>`<div class="min"><b>${m[0]}</b><span>${m[1]}</span></div>`).join('');
+
+const standalone=matchMedia('(display-mode: standalone)').matches||navigator.standalone;
+const ib=document.getElementById('inst'),it=document.getElementById('insttxt'),bt=document.getElementById('instbtn');
+if(!standalone){ib.style.display='block';
+ if(/iphone|ipad|ipod/i.test(navigator.userAgent))it.textContent='En Safari, toca el botón Compartir y luego "Agregar a pantalla de inicio".';
+ else it.textContent='Abre el menú del navegador y toca "Instalar app" o "Agregar a pantalla de inicio".'}
+let dp;addEventListener('beforeinstallprompt',e=>{e.preventDefault();dp=e;bt.style.display='flex'});
+bt.addEventListener('click',async()=>{if(!dp)return;dp.prompt();await dp.userChoice;dp=null;bt.style.display='none'});
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+}
+</script>
+</body>
+</html>
