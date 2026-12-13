@@ -73,11 +73,11 @@ nav a.on{color:var(--navy)}nav a.on svg{stroke:var(--gold)}
   <div class="cd"><div><b id="cd-d">0</b><span>días</span></div><div><b id="cd-h">0</b><span>horas</span></div><div><b id="cd-m">0</b><span>min</span></div></div>
  </div>
  <div class="grid">
+  <a class="tile" href="#vivo"><svg viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="3"/><path d="M10 9l5 3-5 3z"/></svg>Culto en vivo</a>
   <a class="tile" href="#oracion"><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.5A4 4 0 0 1 19 10c0 5.5-7 10-7 10z"/></svg>Pedir oración</a>
   <a class="tile" href="#eventos"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Eventos</a>
   <a class="tile" href="#ofrendas"><svg viewBox="0 0 24 24"><path d="M12 3v18M17 7H9.5a3 3 0 0 0 0 6h5a3 3 0 0 1 0 6H6"/></svg>Ofrendar</a>
-  <a class="tile" href="#mas"><svg viewBox="0 0 24 24"><path d="M12 21s-7-6-7-11a7 7 0 0 1 14 0c0 5-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>Cómo llegar</a>
- </div>
+   </div>
  <h2>Palabra para hoy</h2>
  <div class="card"><blockquote id="ver"></blockquote></div>
  <div class="card" id="inst">
@@ -85,6 +85,13 @@ nav a.on{color:var(--navy)}nav a.on svg{stroke:var(--gold)}
   <p class="note" id="insttxt" style="margin:6px 0 0"></p>
   <button class="btn" id="instbtn" style="display:none">Instalar</button>
  </div>
+</section>
+
+<section class="view" id="vivo">
+ <h1>Culto en vivo</h1>
+ <p class="note" id="vtxt"></p>
+ <div style="position:relative;aspect-ratio:16/9;border-radius:14px;overflow:hidden;background:#0b1020"><iframe id="yt" title="Culto en vivo" style="position:absolute;inset:0;width:100%;height:100%;border:0" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div>
+ <a class="btn alt" href="https://www.youtube.com/@iglesiafortaleza660">Abrir canal en YouTube</a>
 </section>
 
 <section class="view" id="eventos">
@@ -153,6 +160,11 @@ nav a.on{color:var(--navy)}nav a.on svg{stroke:var(--gold)}
   <b>Página web</b><p style="margin:4px 0 0">iglesiafortalezatampa.org</p>
   <a class="btn alt" href="https://iglesiafortalezatampa.org/">Abrir página web</a>
  </div>
+ <div class="card">
+  <b>Síguenos</b>
+  <a class="btn alt" href="https://www.facebook.com/fortaleza.iglesia">Facebook</a>
+  <a class="btn alt" href="https://www.youtube.com/@iglesiafortaleza660">YouTube</a>
+ </div>
 </section>
 </main>
 
@@ -166,8 +178,10 @@ nav a.on{color:var(--navy)}nav a.on svg{stroke:var(--gold)}
 
 <script>
 {
-const V=['inicio','eventos','oracion','gracias','ofrendas','ministerios','mas'];
-function show(){const h=location.hash.slice(1);const v=V.includes(h)?h:'inicio';for(const s of document.querySelectorAll('.view'))s.classList.toggle('on',s.id===v);for(const a of document.querySelectorAll('#nav a'))a.classList.toggle('on',a.dataset.v===v);requestAnimationFrame(()=>scrollTo(0,0))}
+function ytSrc(){const n=new Date(),d=n.getDay(),m=n.getHours()*60+n.getMinutes();const live=(d===3&&m>=1155&&m<=1320)||(d===0&&m>=585&&m<=780);return {live,src:live?'https://www.youtube.com/embed/live_stream?channel=UCNzd3gcXi6U4AMY2gWlhjYQ&autoplay=0':'https://www.youtube.com/embed/videoseries?list=UUNzd3gcXi6U4AMY2gWlhjYQ'}}
+const V=['inicio','vivo','eventos','oracion','gracias','ofrendas','ministerios','mas'];
+function show(){if(location.hash==='#vivo'){const y=ytSrc();const f=document.getElementById('yt');if(f.dataset.s!==y.src){f.src=y.src;f.dataset.s=y.src}document.getElementById('vtxt').textContent=y.live?'Estamos transmitiendo ahora mismo.':'Cultos recientes. En vivo cada miércoles 7:30 PM y domingo 10:00 AM.'}
+const h=location.hash.slice(1);const v=V.includes(h)?h:'inicio';for(const s of document.querySelectorAll('.view'))s.classList.toggle('on',s.id===v);for(const a of document.querySelectorAll('#nav a'))a.classList.toggle('on',a.dataset.v===v);requestAnimationFrame(()=>scrollTo(0,0))}
 addEventListener('hashchange',show);show();
 
 const S=[{d:3,h:19,m:30,t:'Miércoles · 7:30 PM',x:'Culto de oración y enseñanza'},{d:0,h:10,m:0,t:'Domingo · 10:00 AM',x:'Culto de adoración y Palabra'}];
