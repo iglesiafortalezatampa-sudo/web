@@ -139,7 +139,9 @@ nav a.on{color:var(--navy)}nav a.on svg{stroke:var(--gold)}
  <h1>Diezmos y ofrendas</h1>
  <div class="card"><blockquote>Cada uno dé como propuso en su corazón… porque Dios ama al dador alegre.<cite>2 Corintios 9:7</cite></blockquote></div>
  <div class="card">
-  <p style="margin:0">Pronto podrás dar en línea desde aquí. Mientras tanto, puedes entregar tu ofrenda en los cultos.</p>
+  <p id="darno" style="margin:0">Pronto podrás dar en línea desde aquí. Mientras tanto, puedes entregar tu ofrenda en los cultos.</p>
+  <p id="darsi" style="margin:0;display:none">Da tu diezmo u ofrenda con tarjeta en una página segura. También puedes entregarla en los cultos.</p>
+  <a class="btn" id="darbtn" style="display:none" target="_blank" rel="noopener">Dar en línea</a>
  </div>
 </section>
 
@@ -198,10 +200,10 @@ const VR=[["Jehová, roca mía y castillo mío, y mi libertador; Dios mío, fort
 const d=Math.floor((Date.now()-new Date().getTimezoneOffset()*6e4)/864e5),v=VR[d%VR.length];
 const bq=document.getElementById('ver');bq.textContent=v[0];const ct=document.createElement('cite');ct.textContent=v[1]+' (RVR 1960)';bq.appendChild(ct);
 
-const E=[["20","DIC","Cantata de Navidad","Domingo · 10:00 AM"],["31","DIC","Culto de fin de año","Miércoles · 9:00 PM"]];
+const E=[["31","DIC","Culto de fin de año","Jueves · 9:00 PM"]];
 document.getElementById('evl').innerHTML=E.map(e=>`<div class="card"><div class="row"><div class="date"><b>${e[0]}</b>${e[1]}</div><div><h3>${e[2]}</h3><p>${e[3]}</p></div></div></div>`).join('');
 
-const M=[["Adoración y Alabanza","Katherine Izaguirre"],["Misiones y Evangelismo","Carolina Flores y Heidy Fuentes"],["Damas","Pastora Yamileth Canelas"],["Caballeros","Juan Torres"],["Jóvenes","Joanna Canelas"],["Niños","Katherine Izaguirre"],["Intercesión","Elsa Domínguez"],["Ujieres","Alicia Antúnez"],["Educación","Reyna Triminio"],["Controles","Sara Sinclair"]];
+const M=[["Adoración y Alabanza","Katherine Izaguirre"],["Misiones y Evangelismo","Carolina Flores y Heidy Fuentes"],["Damas","Sara Martínez y Rosita Rivera"],["Caballeros","Juan Torres"],["Jóvenes","Joanna Canelas"],["Niños","Katherine Izaguirre"],["Intercesión","Elsa Domínguez"],["Ujieres","Alicia Antúnez"],["Educación","Reyna Triminio"],["Controles","Sara Sinclair"]];
 document.getElementById('mil').innerHTML=M.map(m=>`<div class="min"><b>${m[0]}</b><span>${m[1]}</span></div>`).join('');
 
 const standalone=matchMedia('(display-mode: standalone)').matches||navigator.standalone;
@@ -220,6 +222,10 @@ pf.addEventListener('submit',async e=>{e.preventDefault();const b=pf.querySelect
  finally{b.disabled=false;if(b.textContent==='Enviando…')b.textContent='Enviar petición'}});
 if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
 }
+</script>
+<script src="ofrendas.js"></script>
+<script>
+{const u=window.OFRENDAS_URL||'';if(u.startsWith('https://')){const b=document.getElementById('darbtn');b.href=u;b.style.display='';document.getElementById('darsi').style.display='';document.getElementById('darno').style.display='none'}}
 </script>
 </body>
 </html>

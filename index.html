@@ -222,9 +222,9 @@ blockquote cite{display:block;font:500 14px Montserrat,sans-serif;color:var(--go
    <p>Gracias por sembrar en la obra de Dios. Tu generosidad sostiene los ministerios y el alcance de Fortaleza en nuestra ciudad.</p>
   </div>
   <div class="ob">
-   <a class="btn gold" href="#ofrendas">Dar en línea</a>
-   <a class="btn alt" href="#ofrendas">Zelle</a>
-   <p class="note" style="margin:4px 0 0">Los botones se conectan cuando la iglesia elija su plataforma de ofrendas.</p>
+   <a class="btn gold" id="darbtn" style="display:none" target="_blank" rel="noopener">Dar en línea</a>
+   <p id="darsi" class="note" style="margin:4px 0 0;display:none">Con tarjeta, en una página segura. También puedes entregar tu ofrenda en los cultos.</p>
+   <p id="darno" style="margin:0">Pronto podrás dar en línea desde aquí. Mientras tanto, puedes entregar tu ofrenda en los cultos.</p>
   </div>
  </div>
 </section>
@@ -258,14 +258,19 @@ form button{border:0;cursor:pointer;font-family:inherit}
    </div>
    <p style="margin-top:22px"><a class="btn gold" href="https://maps.google.com/?q=1014+E+Yukon+St,+Tampa,+FL+33604">Cómo llegar</a></p>
   </div>
-  <form id="f">
+  <form id="f" action="https://formsubmit.co/iglesiafortalezatampa@gmail.com" method="POST">
+   <input type="hidden" name="_subject" value="Fortaleza web: nueva visita planificada">
+   <input type="hidden" name="_template" value="table">
+   <input type="hidden" name="_captcha" value="false">
+   <input type="hidden" name="_next" value="https://iglesiafortalezatampa.org/gracias.html">
+   <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off">
    <h3>Planifica tu visita</h3>
-   <label for="n">Nombre</label><input id="n" required>
-   <label for="t">Teléfono o correo</label><input id="t" required>
-   <label for="m">Petición de oración (opcional)</label><textarea id="m" rows="3"></textarea>
+   <label for="n">Nombre</label><input id="n" name="Nombre" required>
+   <label for="t">Teléfono o correo</label><input id="t" name="Teléfono o correo" required>
+   <label for="m">Petición de oración (opcional)</label><textarea id="m" name="Petición de oración" rows="3"></textarea>
    <button class="btn gold" type="submit">Enviar</button>
-   <p id="ok">¡Gracias! Te esperamos.</p>
-   <p class="note" style="margin:0">Vista previa: el formulario se conecta al correo de la iglesia al publicar el sitio.</p>
+   <p id="ok" role="status">¡Gracias! Te esperamos.</p>
+   <p id="err" role="alert" style="margin:0;display:none">No se pudo enviar. Intenta de nuevo o llámanos al (813) 317-3372.</p>
   </form>
  </div>
 </section>
@@ -291,17 +296,27 @@ const H=[["Domingo","10:30 AM","Culto de adoración y Palabra"],["Martes","7:30 
 document.getElementById('hor').innerHTML=H.map(h=>`<div class="card"><div class="d">${h[0].toUpperCase()}</div><div class="t">${h[1]}</div><p>${h[2]}</p></div>`).join('');
 const I={c:'<path d="M12 3v18M7 8h10"/>',p:'<circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.5"/><path d="M3 20c0-4 3-6 6-6s6 2 6 6M15 14c3 0 6 1.5 6 5"/>',h:'<path d="M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.5A4 4 0 0 1 19 10c0 5.5-7 10-7 10z"/>',s:'<path d="M12 3l2.5 5.5L20 9l-4 4 1 6-5-3-5 3 1-6-4-4 5.5-.5z"/>',m:'<path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/>',g:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/>'};
 const I2=Object.assign(I,{b:'<path d="M4 5h7a3 3 0 0 1 3 3v12a2 2 0 0 0-2-2H4zM20 5h-5a3 3 0 0 0-3 3"/>',d:'<path d="M12 3c2 3 2 6 0 9s-2 6 0 9M5 12h14"/>',u:'<path d="M4 20V8l8-5 8 5v12M9 20v-6h6v6"/>',k:'<rect x="3" y="5" width="18" height="12" rx="2"/><path d="M8 21h8M12 17v4"/>'});
-const M=[["m","Adoración y Alabanza","Katherine Izaguirre"],["g","Misiones y Evangelismo","Carolina Flores y Heidy Fuentes"],["h","Damas","Pastora Yamileth Canelas"],["c","Caballeros","Juan Torres"],["p","Jóvenes","Joanna Canelas"],["s","Niños","Katherine Izaguirre"],["d","Intercesión","Elsa Domínguez"],["u","Ujieres","Alicia Antúnez"],["b","Educación","Reyna Triminio"],["k","Controles","Sara Sinclair"]];
+const M=[["m","Adoración y Alabanza","Katherine Izaguirre"],["g","Misiones y Evangelismo","Carolina Flores y Heidy Fuentes"],["h","Damas","Sara Martínez y Rosita Rivera"],["c","Caballeros","Juan Torres"],["p","Jóvenes","Joanna Canelas"],["s","Niños","Katherine Izaguirre"],["d","Intercesión","Elsa Domínguez"],["u","Ujieres","Alicia Antúnez"],["b","Educación","Reyna Triminio"],["k","Controles","Sara Sinclair"]];
 document.getElementById('min').innerHTML=M.map(m=>`<div><svg viewBox="0 0 24 24">${I2[m[0]]}</svg><h3>${m[1]}</h3><p>${m[2]?(m[2].includes(' y ')?'Líderes: ':'Líder: ')+m[2]:'Próximamente: un espacio para que las mujeres crezcan juntas en oración y servicio'}</p></div>`).join('');
-const E=[["20","DIC","Cantata de Navidad","Domingo · 10:00 AM · Santuario"],["31","DIC","Culto de fin de año","Miércoles · 9:00 PM · Toda la familia"],["11","ENE","Ayuno congregacional","Domingo · Inicio del año 2027"]];
+const E=[["31","DIC","Culto de fin de año","Jueves · 9:00 PM · Toda la familia"],["11","ENE","Ayuno congregacional","Domingo · Inicio del año 2027"]];
 document.getElementById('evs').innerHTML=E.map(e=>`<div><div class="dt"><b>${e[0]}</b>${e[1]}</div><div><h3>${e[2]}</h3><p>${e[3]}</p></div></div>`).join('');
 function ytSrc(){const n=new Date(),d=n.getDay(),m=n.getHours()*60+n.getMinutes();const live=(d===2&&m>=1155&&m<=1320)||(d===0&&m>=615&&m<=810);return {live,src:'https://www.youtube.com/embed/videoseries?list=UUNzd3gcXi6U4AMY2gWlhjYQ'}}
 {const y=ytSrc();document.getElementById('yt').src=y.src;if(y.live){document.getElementById('livebadge').style.display='inline-flex';document.getElementById('livetxt').textContent='Es hora del culto: toca "Ver en vivo ahora" para unirte a la transmisión. Abajo están los cultos recientes.'}else{document.getElementById('livetxt').textContent='Mira nuestros cultos recientes. Transmitimos en vivo cada martes a las 7:30 PM y cada domingo a las 10:30 AM.'}}
 const nav=document.getElementById('nav'),mb=document.getElementById('mb');
 mb.addEventListener('click',()=>{const o=nav.classList.toggle('open');mb.setAttribute('aria-expanded',o)});
 nav.addEventListener('click',e=>{if(e.target.tagName==='A'){nav.classList.remove('open');mb.setAttribute('aria-expanded','false')}});
-document.getElementById('f').addEventListener('submit',e=>{e.preventDefault();document.getElementById('ok').style.display='block';e.target.reset()});
+const vf=document.getElementById('f');
+vf.addEventListener('submit',async e=>{e.preventDefault();const b=vf.querySelector('button[type=submit]'),ok=document.getElementById('ok'),er=document.getElementById('err');ok.style.display=er.style.display='none';b.disabled=true;b.textContent='Enviando…';
+ try{const o=Object.fromEntries(new FormData(vf));if(o._honey)return;delete o._honey;delete o._next;
+  const r=await fetch('https://formsubmit.co/ajax/iglesiafortalezatampa@gmail.com',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(o)});
+  const j=await r.json();if(!r.ok||String(j.success)!=='true')throw 0;vf.reset();ok.style.display='block'}
+ catch(x){er.style.display='block'}
+ finally{b.disabled=false;b.textContent='Enviar'}});
 }
+</script>
+<script src="ofrendas.js"></script>
+<script>
+{const u=window.OFRENDAS_URL||'';if(u.startsWith('https://')){const b=document.getElementById('darbtn');b.href=u;b.style.display='';document.getElementById('darsi').style.display='';document.getElementById('darno').style.display='none'}}
 </script>
 </body>
 </html>
