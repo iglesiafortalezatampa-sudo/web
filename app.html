@@ -68,7 +68,7 @@ nav a.on{color:var(--navy)}nav a.on svg{stroke:var(--gold)}
 <section class="view" id="inicio">
  <div class="card hero">
   <div class="k" id="nk">Próximo culto</div>
-  <div class="t" id="nt">Domingo · 10:00 AM</div>
+  <div class="t" id="nt">Domingo · 10:30 AM</div>
   <p id="nd">Culto de adoración y Palabra</p>
   <div class="cd"><div><b id="cd-d">0</b><span>días</span></div><div><b id="cd-h">0</b><span>horas</span></div><div><b id="cd-m">0</b><span>min</span></div></div>
  </div>
@@ -100,10 +100,13 @@ nav a.on{color:var(--navy)}nav a.on svg{stroke:var(--gold)}
  <div id="evl"></div>
  <h2>Cultos semanales</h2>
  <div class="card">
-  <div class="row"><div class="date"><b>MIÉ</b></div><div><h3>Culto de oración y enseñanza</h3><p>7:30 PM</p></div></div>
+  <div class="row"><div class="date"><b>MAR</b></div><div><h3>Culto de oración y enseñanza</h3><p>7:30 PM</p></div></div>
  </div>
  <div class="card">
-  <div class="row"><div class="date"><b>DOM</b></div><div><h3>Culto de adoración y Palabra</h3><p>10:00 AM</p></div></div>
+  <div class="row"><div class="date"><b>JUE</b></div><div><h3>Estudio bíblico</h3><p>7:30 PM</p></div></div>
+ </div>
+ <div class="card">
+  <div class="row"><div class="date"><b>DOM</b></div><div><h3>Culto de adoración y Palabra</h3><p>10:30 AM</p></div></div>
  </div>
 </section>
 
@@ -180,13 +183,13 @@ nav a.on{color:var(--navy)}nav a.on svg{stroke:var(--gold)}
 
 <script>
 {
-function ytSrc(){const n=new Date(),d=n.getDay(),m=n.getHours()*60+n.getMinutes();const live=(d===3&&m>=1155&&m<=1320)||(d===0&&m>=585&&m<=780);return {live,src:'https://www.youtube.com/embed/videoseries?list=UUNzd3gcXi6U4AMY2gWlhjYQ'}}
+function ytSrc(){const n=new Date(),d=n.getDay(),m=n.getHours()*60+n.getMinutes();const live=(d===2&&m>=1155&&m<=1320)||(d===0&&m>=615&&m<=810);return {live,src:'https://www.youtube.com/embed/videoseries?list=UUNzd3gcXi6U4AMY2gWlhjYQ'}}
 const V=['inicio','vivo','eventos','oracion','gracias','ofrendas','ministerios','mas'];
-function show(){if(location.hash==='#vivo'){const y=ytSrc();const f=document.getElementById('yt');if(f.dataset.s!==y.src){f.src=y.src;f.dataset.s=y.src}document.getElementById('vtxt').textContent=y.live?'Es hora del culto: toca el botón rojo para verlo en vivo.':'Cultos recientes. En vivo cada miércoles 7:30 PM y domingo 10:00 AM.'}
+function show(){if(location.hash==='#vivo'){const y=ytSrc();const f=document.getElementById('yt');if(f.dataset.s!==y.src){f.src=y.src;f.dataset.s=y.src}document.getElementById('vtxt').textContent=y.live?'Es hora del culto: toca el botón rojo para verlo en vivo.':'Cultos recientes. En vivo cada martes 7:30 PM y domingo 10:30 AM.'}
 const h=location.hash.slice(1);const v=V.includes(h)?h:'inicio';for(const s of document.querySelectorAll('.view'))s.classList.toggle('on',s.id===v);for(const a of document.querySelectorAll('#nav a'))a.classList.toggle('on',a.dataset.v===v);requestAnimationFrame(()=>scrollTo(0,0))}
 addEventListener('hashchange',show);show();
 
-const S=[{d:3,h:19,m:30,t:'Miércoles · 7:30 PM',x:'Culto de oración y enseñanza'},{d:0,h:10,m:0,t:'Domingo · 10:00 AM',x:'Culto de adoración y Palabra'}];
+const S=[{d:2,h:19,m:30,t:'Martes · 7:30 PM',x:'Culto de oración y enseñanza'},{d:4,h:19,m:30,t:'Jueves · 7:30 PM',x:'Estudio bíblico'},{d:0,h:10,m:30,t:'Domingo · 10:30 AM',x:'Culto de adoración y Palabra'}];
 function next(){const n=new Date();let best=null;for(const s of S){const c=new Date(n);c.setHours(s.h,s.m,0,0);let add=(s.d-n.getDay()+7)%7;if(add===0&&c<=n)add=7;c.setDate(c.getDate()+add);if(!best||c<best.c)best={c,s}}return best}
 function tick(){const b=next(),ms=b.c-new Date();document.getElementById('nt').textContent=b.s.t;document.getElementById('nd').textContent=b.s.x;const m=Math.floor(ms/6e4);document.getElementById('cd-d').textContent=Math.floor(m/1440);document.getElementById('cd-h').textContent=Math.floor(m%1440/60);document.getElementById('cd-m').textContent=m%60}
 tick();setInterval(tick,30000);
